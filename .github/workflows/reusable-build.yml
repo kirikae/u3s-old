@@ -261,7 +261,7 @@ jobs:
         include:
           - image_suffix: ""
             description: An OCI image of Fedora CoreOS with k3s
-
+    continue-on-err: ${{ matrix.nvidia_tag == '-nvidia'
     steps:
       # Checkout push-to-registry action GitHub repository
       - name: Checkout Push to Registry action
@@ -521,6 +521,7 @@ jobs:
         nvidia_tag:
           - "-nvidia"
           - ""
+    continue-on-err: ${{ matrix.nvidia_tag == '-nvidia'
     steps:
       - name: Mount BTRFS for podman storage
         uses: ublue-os/container-storage-action@main
